@@ -43,6 +43,15 @@ brew uninstall gcrun
 brew untap zitrocy/tap
 ```
 
+## How the tap is updated
+
+Each `gcrun` release renders `Formula/gcrun.rb` in the upstream repository
+([`scripts/release.sh`](https://github.com/zitrocy/gcrun/blob/main/scripts/release.sh))
+and copies it here when the release job holds a token that can write to this
+repository. Otherwise the rendered formula stays in the release build's `dist/`
+directory, and a new version is published by copying it into `Formula/gcrun.rb`
+(only `version` and the four `sha256` values change).
+
 ## License
 
 Each formula installs the tool it points to; `gcrun` is MIT-licensed. See
